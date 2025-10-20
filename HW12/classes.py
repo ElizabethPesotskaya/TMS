@@ -1,18 +1,26 @@
 from dataclasses import dataclass, field
 from typing import Optional, List
 
+
 class PageCountError(Exception):
     def __str__(self):
         return "Страницы не должны быть меньше 0!"
+
+
 class CorrectYear(Exception):
     def __str__(self):
         return "Год должен быть не раньше 1600!"
+
+
 class AuthorNotSpecified(Exception):
     def __str__(self):
         return "Автор не указан!"
+
+
 class PriceError(Exception):
     def __str__(self):
         return "Цена не может быть меньше 0!"
+
 
 @dataclass
 class Book:
@@ -38,13 +46,16 @@ class Book:
         return self.price < other.price
 
     def __str__(self):
-        return f" Книга #{self.book_id or '—'}: '{self.author}', {self.year}, {self.pages} стр., {self.price} руб."
+        return (f" Книга #{self.book_id or '—'}: '{self.author}',"
+                f" {self.year}, {self.pages} стр., {self.price} руб.")
+
 
 class Library:
     def __init__(self):
         self.books: List[Book] = []
         self.next_id: int = 1
-    def add_book(self, book) :
+
+    def add_book(self, book):
         book.book_id = self.next_id
         self.next_id += 1
         self.books.append(book)
@@ -56,12 +67,15 @@ class Library:
         return None
 
         return None
-    def find_by_author(self, author) :
+
+    def find_by_author(self, author):
         if isinstance(author, str):
             return [book for book in self.books if book.author == author]
         elif isinstance(author, list):
             return [book for book in self.books if book.author in author]
+
     def __str__(self):
         if not self.books:
             return " Библиотека пуста."
-        return f" Библиотека содержит {len(self.books)} книг:\n" + "\n".join(str(book) for book in self.books)
+        return (f" Библиотека содержит {len(self.books)} "
+                f"книг:\n") + "\n".join(str(book) for book in self.books)
